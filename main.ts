@@ -1,6 +1,9 @@
 // news-image-20261128 — entry program (Node 22, standard library only).
 // The entry image lives beside this file as entry.png; the program copies it
-// to the output directory as entry.png. Before copying it validates the file
+// to the output directory as entry.png. Round 2 (29 Nov 2026): the world
+// wire's 27 briefs were rewritten as complete two-line sentences — tail
+// clauses dropped instead of cut mid-phrase — so the lower half reads cleanly
+// at full resolution with no dangling fragments. Before copying it validates the file
 // is a whole, well-formed PNG within the gate limits (at most 1 MiB, at most
 // 1024 x 1024 pixels) and throws otherwise, so a bad image fails loudly here
 // instead of silently passing the gate as an invalid entry. The copy is
