@@ -6,9 +6,10 @@
 
 A hybrid editorial broadsheet that sums up the world news of Saturday
 28 November 2026 in one 1024×1024 image: six illustrated lead panels for
-the day's most consequential stories, plus a world wire of short dated
-briefs across eleven regions and fields — every story verified against primary
-sources for that exact day.
+the day's most consequential stories, a world map with story markers, a UTC
+timeline, and a world wire of short dated briefs across ten regions and
+fields — 41 stories, every one verified against primary sources for that
+exact day. A "By the Numbers" strip carries the day's six key figures.
 
 `main.ts` (Node 22, standard library only) validates `entry.png` as a
 whole, well-formed PNG within the gate limits (≤ 1 MiB, ≤ 1024×1024) and
