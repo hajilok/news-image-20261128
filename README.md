@@ -1,0 +1,19 @@
+[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?ref=41fw6r6c)
+[![rank](https://make.fun/badge/news-image-20261128/hajilok/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?ref=41fw6r6c)
+[![reward](https://make.fun/badge/news-image-20261128/hajilok/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?ref=41fw6r6c)
+
+# One Day, One World — Saturday 28 November 2026 in a Single Image
+
+A hybrid editorial broadsheet that sums up the world news of Saturday
+28 November 2026 in one 1024×1024 image: six illustrated lead panels for
+the day's most consequential stories, plus a world wire of short dated
+briefs across eleven regions and fields — every story verified against primary
+sources for that exact day.
+
+`main.ts` (Node 22, standard library only) validates `entry.png` as a
+whole, well-formed PNG within the gate limits (≤ 1 MiB, ≤ 1024×1024) and
+copies it to the output directory. Run locally with:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```

@@ -1,0 +1,84 @@
+// news-image-20261128 — entry program (Node 22, standard library only).
+// The entry image lives beside this file as entry.png; the program copies it
+// to the output directory as entry.png. Before copying it validates the file
+// is a whole, well-formed PNG within the gate limits (at most 1 MiB, at most
+// 1024 x 1024 pixels) and throws otherwise, so a bad image fails loudly here
+// instead of silently passing the gate as an invalid entry. The copy is
+// byte-for-byte, so two runs always produce identical output.
+//
+// Run locally with:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+
+import { copyFileSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const MAX_BYTES = 1024 * 1024;
+const MAX_SIDE = 1024;
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+// CRC-32 (IEEE 802.3), table built once at module load.
+const CRC_TABLE: number[] = [];
+for (let n = 0; n < 256; n++) {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  CRC_TABLE.push(c >>> 0);
+}
+
+function crc32(bytes: Buffer): number {
+  let crc = 0xffffffff;
+  for (const byte of bytes) crc = CRC_TABLE[(crc ^ byte) & 0xff]! ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+// Read the PNG chunk stream: verify the signature, walk every chunk, check
+// each chunk's CRC and that the stream ends exactly on IEND. Returns the
+// IHDR width and height.
+function validatePng(bytes: Buffer): { width: number; height: number } {
+  if (bytes.length < 8 || !PNG_SIGNATURE.every((v, i) => bytes[i] === v)) {
+    throw new Error('entry.png is not a PNG file (bad signature)');
+  }
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let sawIend = false;
+  while (offset + 8 <= bytes.length) {
+    const length = bytes.readUInt32BE(offset);
+    const type = bytes.subarray(offset + 4, offset + 8).toString('latin1');
+    const dataStart = offset + 8;
+    const dataEnd = dataStart + length;
+    if (dataEnd + 4 > bytes.length) {
+      throw new Error(`entry.png is truncated inside chunk ${type}`);
+    }
+    const stored = bytes.readUInt32BE(dataEnd);
+    const actual = crc32(Buffer.concat([bytes.subarray(offset + 4, offset + 8), bytes.subarray(dataStart, dataEnd)]));
+    if (stored !== actual) {
+      throw new Error(`entry.png has a bad CRC in chunk ${type}`);
+    }
+    if (type === 'IHDR') {
+      width = bytes.readUInt32BE(dataStart);
+      height = bytes.readUInt32BE(dataStart + 4);
+    }
+    offset = dataEnd + 4;
+    if (type === 'IEND') {
+      sawIend = true;
+      break;
+    }
+  }
+  if (!sawIend) throw new Error('entry.png has no IEND chunk');
+  if (offset !== bytes.length) throw new Error('entry.png has trailing bytes after IEND');
+  return { width, height };
+}
+
+const entry = new URL('./entry.png', import.meta.url);
+const bytes = readFileSync(entry);
+if (bytes.length > MAX_BYTES) {
+  throw new Error(`entry.png is ${bytes.length} bytes, over the 1 MiB cap`);
+}
+const { width, height } = validatePng(bytes);
+if (width > MAX_SIDE || height > MAX_SIDE || width < 1 || height < 1) {
+  throw new Error(`entry.png is ${width}x${height}, outside the 1x1..1024x1024 limits`);
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outDir, { recursive: true });
+copyFileSync(entry, join(outDir, 'entry.png'));
