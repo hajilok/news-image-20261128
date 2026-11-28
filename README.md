@@ -11,6 +11,11 @@ timeline, and a world wire of short dated briefs across ten regions and
 fields — 41 stories, every one verified against primary sources for that
 exact day. A "By the Numbers" strip carries the day's six key figures.
 
+Round 5 (29 Nov 2026): fidelity fixes on the round-4 broadsheet — the Brent
+headline now matches its own figure line, the Taiwan figure carries the
+verified referendum outcome (nuclear Yes 62%, passed), and an unsourced
+timeline hour was dropped. First submission of this entry.
+
 `main.ts` (Node 22, standard library only) validates `entry.png` as a
 whole, well-formed PNG within the gate limits (≤ 1 MiB, ≤ 1024×1024) and
 copies it to the output directory. Run locally with:
