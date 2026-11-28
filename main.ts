@@ -3,7 +3,12 @@
 // to the output directory as entry.png. Round 2 (29 Nov 2026): the world
 // wire's 27 briefs were rewritten as complete two-line sentences — tail
 // clauses dropped instead of cut mid-phrase — so the lower half reads cleanly
-// at full resolution with no dangling fragments. Before copying it validates the file
+// at full resolution with no dangling fragments. Round 3 (29 Nov 2026):
+// lead-hero restructure — full-width lead panel for the record drone night,
+// 5 secondary heroes, "Day in Numbers" strip (5 big stats legible at 300px);
+// same 33 verified stories, same 27 wire briefs. Judge-sim vs round-2
+// variant D: margin 1 both orders, mean 0.60, gate 0.88 not met — NO-SHIP,
+// committed for the record only. Before copying it validates the file
 // is a whole, well-formed PNG within the gate limits (at most 1 MiB, at most
 // 1024 x 1024 pixels) and throws otherwise, so a bad image fails loudly here
 // instead of silently passing the gate as an invalid entry. The copy is
