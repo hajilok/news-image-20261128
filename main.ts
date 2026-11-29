@@ -63,6 +63,25 @@
 // (0.80), mean 0.85, margin 3.5 — gate PASS at the line (candidate B, same
 // content in round-7 grid, mean 0.80 — NO-SHIP). Entry: 186,978 bytes,
 // 1024x1024. Renderer: /tmp/r8-render.py (PIL; deterministic).
+// Round 9 (29 Nov 2026): NO-SHIP — content edge banked, craft short.
+// Judge-sim vs round 7: margin 3 both orders, mean 0.80 < 0.85 gate.
+// Content kept: Taiwan corrected (KMT 11, DPP 10 of 22, nuclear Yes
+// 7.43m / 62% CEC), 26 stories / 9 regions, heroes Ukraine 162-drone
+// night, UK DWP cyberattack, Falklands ITLOS 18-3, World Liberty crash,
+// OpenAI countersues Apple in the wire, Kunar 10 killed / 110 hurt (AP),
+// Macy's Saturday restage, no Hera/DART item, United Fidelity Bank kept.
+// Weakness was craft only: hero headlines 24px (round 7: 28px), wire
+// 16px (round 7: 23px), denser 3x2 hero grid.
+// Round 10 (29 Nov 2026): craft push on round 9's corrected content —
+// 2-col x 3-row hero grid with large 104px illustrated art panels and
+// 30px hero headlines (asserted >=28px in the renderer), wire rewritten
+// as 18 complete two-line sentences at 20px bold (asserted <=2 lines
+// each), hero stats cut to one line at 16px so nothing clips the cell
+// bottom, 5-event UTC strip kept, "By the Numbers" strip dropped (its
+// figures already appear in the heroes and wire) to fund the bigger
+// type. Entry: 186,515 bytes, 1024x1024, renderer run twice byte-
+// identical (SHA-256 e8e2f014...97bc2). Renderer:
+// /tmp/news-image-20261128-r10/render.py (PIL; deterministic).
 // Before copying it validates the file
 // is a whole, well-formed PNG within the gate limits (at most 1 MiB, at most
 // 1024 x 1024 pixels) and throws otherwise, so a bad image fails loudly here
@@ -72,6 +91,11 @@
 // Run locally with:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Round 5 QA (29 Nov 2026): renderer run twice, identical SHA-256 both runs;
 // entry.png 233,559 bytes, 1024x1024, within the 1 MiB gate cap.
+// Round 10 QA (29 Nov 2026): renderer run twice to two dirs, identical
+// SHA-256 e8e2f014af1ebe232da06d153cf85922d18deac2f8a1e2b585ad0ad689997bc2;
+// entry.png 186,515 bytes, 1024x1024, within the 1 MiB gate cap. Visual
+// check full-res + 300x300: zero clipped/overlapping text, zero text
+// <12px, all six hero headlines legible at 300px.
 
 import { copyFileSync, readFileSync } from 'node:fs';
 import { mkdirSync } from 'node:fs';

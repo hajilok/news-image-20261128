@@ -51,6 +51,21 @@ margin 4 (0.90), order 2 margin 3 (0.80), mean 0.85, margin 3.5 — gate PASS
 at the line. Candidate B (same content in the round-7 grid) scored mean 0.80 —
 NO-SHIP. Entry 186,978 bytes, 1024×1024. Renderer: /tmp/r8-render.py (PIL).
 
+Round 9 (29 Nov 2026): NO-SHIP — judge-sim vs round 7 margin 3 both
+orders, mean 0.80 < 0.85 gate. Content edge real (Taiwan corrected,
+Ukraine drone night, DWP hack, Falklands ITLOS heroes added) but craft
+short: hero headlines 24px, wire 16px, denser 3x2 grid. Candidate
+banked in /tmp/news-image-20261128-r9/, never committed.
+
+Round 10 (29 Nov 2026): craft push on round 9's corrected content —
+2-col x 3-row heroes with 104px illustrated art panels, 30px hero
+headlines, wire as 18 complete two-line sentences at 20px bold, hero
+stats one line at 16px (zero clipping), 5-event UTC strip kept, "By
+the Numbers" strip dropped to fund the bigger type. 26 verified
+stories, 9 regions. Entry 186,515 bytes, 1024×1024, SHA-256
+e8e2f014...97bc2, renderer run twice byte-identical. Renderer:
+/tmp/news-image-20261128-r10/render.py (PIL; deterministic).
+
 `main.ts` (Node 22, standard library only) validates `entry.png` as a
 whole, well-formed PNG within the gate limits (≤ 1 MiB, ≤ 1024×1024) and
 copies it to the output directory. Run locally with:
