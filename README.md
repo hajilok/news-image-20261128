@@ -22,6 +22,16 @@ strip). Judge-sim vs round 5: margin 2 both orders, mean 0.70 < 0.85 defense
 gate; the wire type did not actually grow, so the 35-story wire stays
 illegible at 300px. Final stays submission 01a22451 (round 5, 0.975976).
 
+Round 7 (29 Nov 2026): legibility-first rebuild — 6 new heroes (El Niño
+floods Peru/Ecuador, Taiwan DPP sweep, Netanyahu rotation offer, Houthi
+Riyadh strike, Victoria coalition win, Black Friday $13.1bn), wire cut to
+12 briefs at 23px headlines with pictogram chips, 9 region chips, UTC
+timeline with 5 events, enlarged "By the Numbers" with per-figure sources;
+risky items removed (Sloviansk 22-Nov, Zapatistas, Nvidia AA, Ukraine
+drone-number contradiction). 23 verified stories, 9 regions. Judge-sim vs
+round 5: margin 4 both orders, mean 0.90 ≥ 0.85 defense gate —
+SHIP-CANDIDATE. Entry 194,194 bytes, 1024×1024, main.ts 2 runs byte-identical.
+
 `main.ts` (Node 22, standard library only) validates `entry.png` as a
 whole, well-formed PNG within the gate limits (≤ 1 MiB, ≤ 1024×1024) and
 copies it to the output directory. Run locally with:

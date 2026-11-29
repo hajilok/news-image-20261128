@@ -37,6 +37,18 @@
 // quake seismograph and repeated a decorative star motif. Round 7 would need a
 // density cut (~15-18 wire stories at 2x type) and/or pictograms per story to
 // reach margin 4. Final stays submission 01a22451 (round 5, score 0.975976).
+// Round 7 (29 Nov 2026): legibility-first rebuild — 6 new heroes (El Nino
+// floods, Taiwan DPP sweep, Netanyahu rotation offer, Houthi Riyadh strike,
+// Victoria coalition win, Black Friday $13.1bn), wire cut 35 -> 12 briefs at
+// 23px headlines / 16px figures with pictogram chips, 9 region chips, UTC
+// timeline with 5 events (only one clock time, the verified 17:10 NZ quake;
+// other slots labelled '28 NOV', no invented times), 'By the Numbers'
+// enlarged with per-figure sources; risky items removed (Sloviansk 22-Nov,
+// Zapatistas, Nvidia AA, Ukraine 1,200-vs-1,246 contradiction, Canary 14
+// dead). Judge-sim vs round 5: margin 4 both orders, mean 0.90 >= 0.85
+// defense gate — SHIP-CANDIDATE. Entry: 194,194 bytes, 1024x1024, main.ts
+// 2 runs byte-identical (SHA-256 3c5a1cfc...9807b). Renderer: /tmp/r7-render.py
+// (PIL; round-6 renderer file was missing from /tmp, rebuilt from scratch).
 // Before copying it validates the file
 // is a whole, well-formed PNG within the gate limits (at most 1 MiB, at most
 // 1024 x 1024 pixels) and throws otherwise, so a bad image fails loudly here
