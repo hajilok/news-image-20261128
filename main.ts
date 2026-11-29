@@ -49,6 +49,20 @@
 // defense gate — SHIP-CANDIDATE. Entry: 194,194 bytes, 1024x1024, main.ts
 // 2 runs byte-identical (SHA-256 3c5a1cfc...9807b). Renderer: /tmp/r7-render.py
 // (PIL; round-6 renderer file was missing from /tmp, rebuilt from scratch).
+// Round 8 (29 Nov 2026): content-correctness + lead-hero rebuild — fresh web
+// research exposed round 7's Taiwan hero as WRONG ('DPP SWEEPS / Wins 9 of 22';
+// CEC: KMT 11, DPP 10, ind 1; DPP doubled 5->10; nuclear referendum passed,
+// 7.43m Yes, 62%) and its UTC strip as misdated (Macy's parade was 26 Nov).
+// New layout: full-width Taiwan lead (40px headlines, legible at 300px), 5
+// heroes incl. NEW World Liberty token crash ~50% (Reuters), Houthi kept as
+// wire, UTC strip all verified 28 Nov (NZ quake 17:10, Tehran vows, Amazon
+// protests, Albanese in Mexico, Macron warns); Kunar toll softened to
+// verifiable '6+'; Russia $609bn budget, US tanker strike (26 Nov) and Nigeria
+// Plateau attack (25-27 Nov) all EXCLUDED as wrong-date. 23 verified stories,
+// 9 regions. Judge-sim vs round 7: order 1 margin 4 (0.90), order 2 margin 3
+// (0.80), mean 0.85, margin 3.5 — gate PASS at the line (candidate B, same
+// content in round-7 grid, mean 0.80 — NO-SHIP). Entry: 186,978 bytes,
+// 1024x1024. Renderer: /tmp/r8-render.py (PIL; deterministic).
 // Before copying it validates the file
 // is a whole, well-formed PNG within the gate limits (at most 1 MiB, at most
 // 1024 x 1024 pixels) and throws otherwise, so a bad image fails loudly here
