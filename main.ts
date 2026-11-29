@@ -27,7 +27,17 @@
 // entriesMade 0 the gate does not apply — the dev grade's provisional rate
 // against the house images is the real signal, and it only exists after a
 // first submission. No revision slot is spent on a defense; this round ships
-// as the first entry. Before copying it validates the file
+// as the first entry. Round 6 (29 Nov 2026): NO-SHIP — same 41 verified
+// stories, layout polish only (drone silhouettes on the Ukraine hero, labelled
+// map LA/KYIV/RIYADH/TAIPEI, one verified timed event '17:10 M5.4 quake off NZ'
+// on the UTC strip, larger $13.1bn figure). Judge-sim vs round 5: margin 2 both
+// orders, mean 0.70 < 0.85 defense gate. Honest finding: the wire type did NOT
+// actually grow (size loop fell through to 13px/12px, same as round 5), so the
+// 35-story wire stays illegible at 300px in both; the round also demoted the
+// quake seismograph and repeated a decorative star motif. Round 7 would need a
+// density cut (~15-18 wire stories at 2x type) and/or pictograms per story to
+// reach margin 4. Final stays submission 01a22451 (round 5, score 0.975976).
+// Before copying it validates the file
 // is a whole, well-formed PNG within the gate limits (at most 1 MiB, at most
 // 1024 x 1024 pixels) and throws otherwise, so a bad image fails loudly here
 // instead of silently passing the gate as an invalid entry. The copy is

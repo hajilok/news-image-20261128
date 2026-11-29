@@ -16,6 +16,12 @@ headline now matches its own figure line, the Taiwan figure carries the
 verified referendum outcome (nuclear Yes 62%, passed), and an unsourced
 timeline hour was dropped. First submission of this entry.
 
+Round 6 (29 Nov 2026): NO-SHIP — same 41 verified stories, layout polish
+only (drone silhouettes, labelled map, one verified timed event on the UTC
+strip). Judge-sim vs round 5: margin 2 both orders, mean 0.70 < 0.85 defense
+gate; the wire type did not actually grow, so the 35-story wire stays
+illegible at 300px. Final stays submission 01a22451 (round 5, 0.975976).
+
 `main.ts` (Node 22, standard library only) validates `entry.png` as a
 whole, well-formed PNG within the gate limits (≤ 1 MiB, ≤ 1024×1024) and
 copies it to the output directory. Run locally with:
